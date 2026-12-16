@@ -25,7 +25,7 @@ button:hover{color:var(--blue)}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 button:disabled{opacity:.3;cursor:default}
 #count{min-width:90px;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
-#load{position:absolute;color:var(--soft)}
+html.emb{color-scheme:light}html.emb body{background:transparent}#load{position:absolute;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -35,7 +35,7 @@ button:disabled{opacity:.3;cursor:default}
 <script src="page-flip.browser.js"></script>
 <script>
 {
-if(window.self!==window.top)document.querySelector('header').style.display='none';
+if(window.self!==window.top){document.querySelector('header').style.display='none';document.documentElement.classList.add('emb')}
 const N=154, book=document.getElementById('book');
 book.innerHTML=Array.from({length:N},(_,i)=>`<div class="page"${i==0||i==N-1?' data-density="hard"':''}><div class="pi" role="img" aria-label="Seite ${i+1}" data-src="sheets/s${String((i>>1)+1).padStart(2,'0')}.jpg" style="background-position:${i%2?'right':'left'} center"></div></div>`).join('');
 const imgs=[...book.querySelectorAll('.pi')];
@@ -44,7 +44,7 @@ want(0);
 const wrap=document.getElementById('wrap'),stage=document.getElementById('stage'),R=775/1100;
 const fit=()=>{const W=stage.clientWidth-32,H=stage.clientHeight-24,two=W>=560;const w=two?Math.min(W,H*R*2):Math.min(W,H*R);wrap.style.width=Math.floor(w)+'px'};
 fit();
-const pf=new St.PageFlip(book,{width:775,height:1100,size:'stretch',minWidth:200,maxWidth:775,minHeight:280,maxHeight:1100,showCover:true,maxShadowOpacity:.35,mobileScrollSupport:false,flippingTime:700});
+const pf=new St.PageFlip(book,{width:775,height:1100,size:'stretch',minWidth:100,maxWidth:775,minHeight:140,maxHeight:1100,showCover:true,maxShadowOpacity:.35,mobileScrollSupport:false,flippingTime:700});
 pf.loadFromHTML(book.querySelectorAll('.page'));
 document.getElementById('load').remove();
 const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
