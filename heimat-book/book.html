@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heimat – Emergency Measures</title>
+<link rel="icon" href="data:,">
+<script src="paper-flip.js"></script>
+</head>
+<body style="margin:0;background:#eaebe5;overflow:hidden">
+<script>
+function _book(ResizeObserver)
+{
+  const BASE = "";
+  document.documentElement.style.background = "#eaebe5"; document.body.style.background = "#eaebe5"; document.body.style.margin = "0";
+  const root = document.createElement("div");
+  root.style.cssText = "height:800px;width:100%";
+  root.textContent = "Buch wird geladen …";
+  const loadSt = () => window.St ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"; s.onload = res; s.onerror = () => rej(new Error("script failed")); document.head.appendChild(s); setTimeout(() => rej(new Error("timeout")), 15000); });
+  const mountBook = (root, St, BASE) => {
+const N=154,R=775/1100;
+root.innerHTML=`<style>
+.hb{--bg:#eaebe5;--ink:#012b55;--soft:#5d6b78;--blue:#3a60b3;position:relative;width:100%;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.hb *{box-sizing:border-box}
+.hb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:22px 28px 14px;position:relative}
+.hb .wrap{position:relative;margin:0 auto;transition:transform .6s ease}
+.hb .book{position:relative;z-index:3}
+.hb .board{position:absolute;z-index:0;border-radius:4px;background-color:#fadcd4;box-shadow:inset 0 0 0 1px rgba(120,70,60,.18),0 22px 34px -14px rgba(40,30,20,.5),0 3px 8px rgba(40,30,20,.22);transition:all .5s ease}
+.hb .wraps{position:absolute;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s}.hb .wraps.on{opacity:1}.hb .wraps i{position:absolute;height:4.2px;border-radius:2px;background:linear-gradient(#d23a43,#b0222b);box-shadow:0 1px 1px rgba(60,20,20,.35)}.hb .wraps b{position:absolute;width:5px;height:5px;margin:-1px 0 0 -2.5px;border-radius:50%;background:#4a2420;opacity:.65}
+.hb .thread{position:absolute;z-index:60!important;filter:drop-shadow(1px 1px 1px rgba(60,20,20,.35));pointer-events:none;width:10px;margin-left:-5px;opacity:0;transition:opacity .3s}.hb .thread.on{opacity:1}
+.hb .edge{position:absolute;z-index:1;transition:all .5s ease;background:repeating-linear-gradient(90deg,#fde6df 0 1px,#e8cbc3 1px 1.6px,#fadcd4 1.6px 2.4px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.hb .eL{border-radius:6px 0 0 6px/40px 0 0 40px;box-shadow:inset 3px 0 4px rgba(0,0,0,.10)}
+.hb .eR{border-radius:0 6px 6px 0/0 40px 40px 0;box-shadow:inset -3px 0 4px rgba(0,0,0,.10)}
+.hb .page{background:#fadcd4}
+.hb .pi{position:relative;width:100%;height:100%;background-size:200% 100%;background-repeat:no-repeat}
+.hb .pi.L::after,.hb .pi.R::after{content:"";position:absolute;inset:0;pointer-events:none}
+.hb .pi.L{clip-path:polygon(0 0,80% 0,95% .15%,100% .35%,100% 99.65%,95% 99.85%,80% 100%,0 100%)}
+.hb .pi.R{clip-path:polygon(0 .35%,5% .15%,20% 0,100% 0,100% 100%,20% 100%,5% 99.85%,0 99.65%)}
+.hb .pi.L::after{background:linear-gradient(to left,rgba(40,30,45,.16),rgba(40,30,45,.06) 1.2%,rgba(40,30,45,.02) 4%,transparent 9%)}
+.hb .pi.R::after{background:linear-gradient(to right,rgba(40,30,45,.16),rgba(40,30,45,.06) 1.2%,rgba(40,30,45,.02) 4%,transparent 9%)}
+.hb .pi.C::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(40,30,45,.12),rgba(40,30,45,.04) 2%,transparent 5%)}
+.hb .pi.B::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(40,30,45,.12),rgba(40,30,45,.04) 2%,transparent 5%)}
+.hb footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px 14px}
+.hb button{font:inherit;color:var(--ink);background:none;border:1px solid currentColor;border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:18px;line-height:1}
+.hb button:hover{color:var(--blue)}.hb button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hb button:disabled{opacity:.3;cursor:default}
+.hb .count{min-width:90px;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.hb .wrap,.hb .edge,.hb .board{transition:none}}
+</style><div class="hb"><div class="stage"><div class="wrap"><div class="board"></div><div class="edge eL"></div><div class="edge eR"></div><div class="book"></div><div class="thread"></div><div class="wraps"></div></div></div>
+<footer><button class="prev" aria-label="Vorherige Seite">&#8249;</button><div class="count">1 / ${N}</div><button class="next" aria-label="N&auml;chste Seite">&#8250;</button></footer></div>`;
+const $=s=>root.querySelector(s);
+const wraps=$('.wraps'),thread=$('.thread'),book=$('.book'),wrap=$('.wrap'),stage=$('.stage'),board=$('.board'),eL=$('.eL'),eR=$('.eR');
+book.innerHTML=Array.from({length:N},(_,i)=>{const side=i==0?'C':i==N-1?'B':(i%2?'L':'R');return `<div class="page"${i==0||i==N-1?' data-density="hard"':''}><div class="pi ${side}" role="img" aria-label="Seite ${i+1}" data-src="${BASE}sheets/s${String((i>>1)+1).padStart(2,'0')}.jpg" style="background-position:${i%2?'right':'left'} center"></div></div>`}).join('');
+const imgs=[...book.querySelectorAll('.pi')];
+const want=i=>{for(let k=i-3;k<=i+6;k++){const im=imgs[k];if(im&&!im.dataset.on){im.dataset.on=1;im.style.backgroundImage=`url(${im.dataset.src})`}}};
+want(0);
+const fit=()=>{const W=stage.clientWidth-56,H=stage.clientHeight-36,two=W>=560;const w=two?Math.min(W,H*R*2):Math.min(W,H*R);wrap.style.width=Math.floor(w)+'px'};
+fit();
+const pf=new St.PageFlip(book,{width:775,height:1100,size:'stretch',minWidth:280,maxWidth:775,minHeight:397,maxHeight:1100,showCover:true,maxShadowOpacity:.5,mobileScrollSupport:false,flippingTime:800,drawShadow:true});
+pf.loadFromHTML(book.querySelectorAll('.page'));
+const count=$('.count'),prev=$('.prev'),next=$('.next');
+const T=18,SIG=4,ST=[.07,.25,.42,.58,.75,.93];
+thread.innerHTML=ST.slice(0,-1).map((y,k)=>`<i style="position:absolute;left:3px;width:3px;border-radius:2px;background:#c0262f;top:calc(${y*100}% + 5px);height:calc(${(ST[k+1]-y)*100}% - 10px)"></i>`).join('')+ST.map(y=>`<b style="position:absolute;left:3px;width:4px;height:7px;border-radius:50%;background:#5a2a25;opacity:.6;top:calc(${y*100}% - 3px)"></b>`).join('');
+const place=i=>{
+  const ls=pf.getOrientation()=='landscape';
+  const W=book.clientWidth,H=book.clientHeight; if(!H)return;
+  const pw=ls?W/2:W;
+  let x0,x1; if(!ls){x0=0;x1=W}else if(i==0){x0=W/2;x1=W}else if(i>=N-1){x0=0;x1=W/2}else{x0=0;x1=W}
+  const f=i/(N-1), tl=Math.round(T*f), tr=Math.round(T*(1-f));
+  const lw=i>0?Math.max(2,tl):0, rw=i<N-1?Math.max(2,tr):0;
+  eL.style.cssText=`left:${x0-lw}px;width:${lw}px;top:${3+lw*0.25}px;height:${H-6-lw*0.5}px;opacity:${lw?1:0}`;
+  eR.style.cssText=`left:${x1}px;width:${rw}px;top:${3+rw*0.25}px;height:${H-6-rw*0.5}px;opacity:${rw?1:0}`;
+  const m=1;
+  const ctr=ls&&i>0&&i<N-1&&((i-1-(SIG/2))%SIG==0);thread.classList.toggle('on',!!ctr);thread.style.left=(W/2)+'px';thread.style.top='0px';thread.style.height=H+'px';
+  {const front=i==0, back=i>=N-1; const on=front||back; wraps.classList.toggle('on',on);
+   if(on){const L=Math.max(12,Math.round(pw*0.04)); const edgeX= front? x0 : x1; const dir=front?1:-1;
+     wraps.style.cssText=`left:${edgeX}px;top:0;width:0;height:${H}px`;
+     wraps.innerHTML=ST.map(y=>`<i style="top:${y*H-1.7}px;${dir>0?'left:-5px':'right:-5px'};width:${L+5}px"></i><b style="top:${y*H}px;left:${dir*L}px"></b>`).join('');}}
+  board.style.cssText=`left:${x0-lw-m}px;width:${x1-x0+lw+rw+2*m}px;top:${-m}px;height:${H+2*m}px`;
+};
+const upd=i=>{want(i);const ls=pf.getOrientation()=='landscape';wrap.style.transform=ls&&i==0?'translateX(-25%)':ls&&i>=N-1?'translateX(25%)':'none';const p=ls&&i>0&&i<N-1;count.textContent=(p?`${i+1}\u2013${Math.min(i+2,N)}`:`${i+1}`)+` / ${N}`;prev.disabled=i<=0;next.disabled=i>=N-1;place(i)};
+pf.on('flip',e=>upd(e.data));pf.on('changeOrientation',()=>upd(pf.getCurrentPageIndex()));
+prev.onclick=()=>pf.flipPrev();next.onclick=()=>pf.flipNext();
+root.ownerDocument.defaultView.addEventListener('keydown',e=>{if(e.key=='ArrowRight')pf.flipNext();if(e.key=='ArrowLeft')pf.flipPrev()});
+upd(0);setTimeout(()=>place(pf.getCurrentPageIndex()),300);
+let t;const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{fit();pf.update();place(pf.getCurrentPageIndex())},120)});ro.observe(stage);
+return pf;
+};
+  let tries = 0; const go = () => { if (root.isConnected && root.clientWidth) { try { mountBook(root, window.St, BASE); } catch (e) { root.textContent = "ERR " + e.message; } } else if (++tries < 900) requestAnimationFrame(go); };
+  loadSt().then(() => requestAnimationFrame(go), e => { root.textContent = "Fehler: " + e.message; });
+  return root;
+}
+document.body.append(_book(ResizeObserver));
+</script>
+</body>
+</html>
